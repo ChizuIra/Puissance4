@@ -48,8 +48,9 @@ int placement_is_possible(GameStruct *Game,int player_choice){
 }
 
 int find_placement_row(GameStruct *Game,int player_choice){
-    for(int x = row-1; x > 0; x--){
+    for(int x = row-1; x >= 0; x--){
         if(Game->board[player_choice][x] == 0){
+            printf("find row : %d\n",x);
             return x;
         }
     }
@@ -85,22 +86,23 @@ void main(){
     init_plateau(&Game);
 
     do{
-    switch_player(&Game);
-    printf("indiquez une colonne : ");
-    int player_choice;
-    scanf("%d",&player_choice);
-    printf("\n");
-
-    if(!placement_is_possible(&Game,player_choice)){
-        int row_found = find_placement_row(&Game,player_choice);
-        place_pion(&Game,player_choice,row_found);
-    }else{
-        printf("Impossible de placer ici");
-    }
-
-    // ----
-    print_plateau(Game);
-    printf("Game state : %d\n",Game.state);
+        switch_player(&Game);
+        printf("Game state : %d\n",Game.state);
+        print_plateau(Game);
+        int played = 0;
+        do{
+            printf("indiquez une colonne : ");
+            int player_choice;
+            scanf("%d",&player_choice);
+            printf("\n");
+            if(!placement_is_possible(&Game,player_choice)){
+                int row_found = find_placement_row(&Game,player_choice);
+                place_pion(&Game,player_choice,row_found);
+                played = 1;
+            }else{
+                printf("Impossible de placer ici\n");
+            }
+        }while(played == 0);
     } while (!Game.state == win || !Game.state == draw);
 
     printf("partie fini\n");
