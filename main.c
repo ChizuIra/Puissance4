@@ -59,7 +59,20 @@ void place_pion(GameStruct *Game,int player_choice , int row_found){
     Game->board[player_choice][row_found] = Game->state;
 }
 
-
+void switch_player(GameStruct *Game){
+    switch (Game->state)
+    {
+    case yellow_play:
+        Game->state = purple_play;
+        break;
+    case purple_play:
+        Game->state = yellow_play;
+        break;
+    
+    default:
+        break;
+    }
+}
 
 int isWin(){
      
@@ -68,10 +81,11 @@ int isWin(){
 void main(){
     GameStruct Game;
 
-    Game.state = yellow_play;
+    Game.state = purple_play;
     init_plateau(&Game);
 
-
+    do{
+    switch_player(&Game);
     printf("indiquez une colonne : ");
     int player_choice;
     scanf("%d",&player_choice);
@@ -84,10 +98,11 @@ void main(){
         printf("Impossible de placer ici");
     }
 
-
-
     // ----
     print_plateau(Game);
     printf("Game state : %d\n",Game.state);
+    } while (!Game.state == win || !Game.state == draw);
+
+    printf("partie fini\n");
 }
 
