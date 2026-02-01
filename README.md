@@ -15,9 +15,9 @@ Placer un pion:
 De quoi placer le pion (prenant en argument la couleur du pion)     [x]
 De quoi récupérer l'user input                                      [x]
 Fonction permettant de savoir l'état de gain                        []
-Gameloop                                                            []
-Alterner entre les joueurs                                          []
-s'arrêter quand la partie est finito                                []
+Gameloop                                                            [x]
+Alterner entre les joueurs                                          [x]
+s'arrêter quand la partie est finito                                [x]
 Bonus:
 GUI
 Système d'historique / sauvegarde des parties
