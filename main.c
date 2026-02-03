@@ -134,9 +134,8 @@ int is_Win(GameStruct Game){
         return 0;
 } 
 
-void main(){
+void main1(){
     GameStruct Game;
-
     Game.state = purple_play;
     init_plateau(&Game);
 
@@ -171,3 +170,13 @@ void main(){
     printf("partie fini\n");
 }
 
+void main(){
+    InitWindow(800,600,"Puissance 4");
+    while(!WindowShouldClose()){
+        ClearBackground(BLACK);
+        BeginDrawing();
+        DrawRectangle(100,100,600,400,GRAY);
+        EndDrawing();
+    }
+    CloseWindow();
+}
