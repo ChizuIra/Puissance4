@@ -1,4 +1,7 @@
 #include <stdio.h>
+#include <string.h>
+
+#include "include/raylib.h"
 
 #define col 7
 #define row 6
@@ -47,6 +50,20 @@ void print_plateau(GameStruct Game){
     }
 }
 
+void print_win(char *winner){
+    printf("le joueur %s remporte la partie\n", winner);
+}
+
+void get_winner(GameStruct Game, char *winner){
+    switch (Game.state)
+    {
+    case purple_play:
+        strcpy(winner, "purple");
+    case yellow_play:
+        strcpy(winner, "yellow");   
+    }
+}
+
 int placement_is_possible(GameStruct Game,int player_choice){
     return Game.board[player_choice][0];
 }
@@ -54,7 +71,7 @@ int placement_is_possible(GameStruct Game,int player_choice){
 int find_placement_row(GameStruct Game,int player_choice){
     for(int x = row-1; x >= 0; x--){
         if(Game.board[player_choice][x] == 0){
-            printf("find row : %d\n",x);
+            //printf("find row : %d\n",x);
             return x;
         }
     }
@@ -97,11 +114,10 @@ int check(GameStruct Game,Vector dir, Vector origin){
         vector_sample = add_vector(dir, vector_sample);
         if( content_sample != get_board_case(Game,vector_sample)){return 0;}
     }
-    printf("fiujbezfbouzefozçfbzuio\n");
     return 1;
 }
 
-int isWin(GameStruct Game){
+int is_Win(GameStruct Game){
     for(int y = 0; y < col; y++){
         for(int x = 0; x < row; x++){
             if(Game.board[y][x] != nothing){
@@ -124,13 +140,9 @@ void main(){
     Game.state = purple_play;
     init_plateau(&Game);
 
-    do{
-        if(isWin(Game)){
-            Game.state = win;
-        }
-        
+    do{        
         switch_player(&Game);
-        printf("Game state : %d\n",Game.state);
+        //printf("Game state : %d\n",Game.state);
         print_plateau(Game);
 
         int played = 0;
@@ -148,7 +160,10 @@ void main(){
             }
         }while(played == 0);
 
-        if(isWin(Game)){
+        if(is_Win(Game)){
+            char winner[7];
+            get_winner(Game , winner);
+            print_win(winner);
             Game.state = win;
         }
     } while (!Game.state == win || !Game.state == draw);
